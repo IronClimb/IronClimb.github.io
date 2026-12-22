@@ -1,35 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head><script>(function(){var b=document.createElement('base');b.href=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');document.head.appendChild(b);})();</script>
-    <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>IRONCLIMB</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-    </style>
-  <link rel="icon" href="favicon.ico"/><style>@media (min-width:600px){html,body{background:#050508!important}#root{max-width:430px;margin:0 auto;border-left:1px solid #1c1d26;border-right:1px solid #1c1d26}}</style></head>
-
-  <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="uexpo/static/js/web/entry-cff52969bfb8c4b7168d6b949a92fee1.js" defer></script>
+<head><script>(function(){var b=document.createElement('base');b.href=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');document.head.appendChild(b);})();</script>
+<meta charset="utf-8" />
+<meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0F0F10" />
+<title>IRONCLIMB</title>
+<style id="expo-reset">
+html,body{height:100%;background:#0F0F10}
+body{overflow:hidden;margin:0}
+#root{display:flex;height:100%;flex:1}
+#splash{position:fixed;inset:0;z-index:9999;background:#0F0F10;display:flex;align-items:center;justify-content:center}
+#splash svg{width:128px;height:128px;display:block;overflow:visible}
+#splash path{fill:#F4F1EA;opacity:.12;animation:line 1.35s infinite both}
+#splash .l1{animation-name:l1}#splash .l2{animation-name:l2}#splash .l3{animation-name:l3}
+@keyframes l1{0%{opacity:.12}15%,80%{opacity:1}100%{opacity:.12}}
+@keyframes l2{0%,18%{opacity:.12}33%,80%{opacity:1}100%{opacity:.12}}
+@keyframes l3{0%,36%{opacity:.12}51%,80%{opacity:1}100%{opacity:.12}}
+#splash.done path{animation:none;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){#splash path{animation:none;opacity:1}#splash .l1{opacity:.38}}
+</style>
+<link rel="icon" href="favicon.ico"/><style>@media (min-width:600px){html,body{background:#050508!important}#root{max-width:430px;margin:0 auto;border-left:1px solid #1c1d26;border-right:1px solid #1c1d26}}</style></head>
+<body>
+<noscript>IRONCLIMB needs JavaScript to run.</noscript>
+<div id="root"></div>
+<div id="splash" role="progressbar" aria-label="Loading">
+<svg viewBox="0 0 1024 1024"><path class="l3" d="M262 420L512 210L762 420L762 530L512 320L262 530Z"/><path class="l2" transform="translate(0 180)" d="M262 420L512 210L762 420L762 530L512 320L262 530Z"/><path class="l1" transform="translate(0 360)" d="M262 420L512 210L762 420L762 530L512 320L262 530Z"/></svg>
+</div>
+<script>
+// The app calls finish() when it is ready: wait for the third line, settle into the logo, hand over.
+(function(){var CYCLE=1350,FULL=700,OFF=1050,t0=performance.now(),el=document.getElementById('splash'),p=el.querySelectorAll('path');
+window.__splash={finish:function(cb){var at=(performance.now()-t0)%CYCLE,wait=at<FULL?FULL-at:at<OFF?0:CYCLE-at+FULL;
+setTimeout(function(){for(var i=0;i<3;i++)p[i].style.opacity=getComputedStyle(p[i]).opacity;el.className='done';el.offsetWidth;p[0].style.opacity=1;p[1].style.opacity=1;p[2].style.opacity=.38;
+setTimeout(function(){cb();requestAnimationFrame(function(){requestAnimationFrame(function(){el.remove()})})},220)},wait)}};})();
+</script>
+<script src="uexpo/static/js/web/entry-5a3cfbce015e24153831706b58b065b8.js" defer></script>
 </body>
 </html>
